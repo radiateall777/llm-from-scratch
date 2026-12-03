@@ -8,8 +8,17 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "einops>=0.8.2",
+    "einx>=0.4.3",
+    "jaxtyping>=0.3.11",
+    "numpy>=2.5.5",
+    "psutil>=7.2.2",
+    "pyyaml>=6.0.4",
+    "regex>=2026.12.2",
     "torch>=2.15.0",
     "torchvision>=0.29.2",
+    "tqdm>=4.70.1",
+    "wandb>=0.31.3",
 ]
 
 [project.scripts]
@@ -29,9 +38,13 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+ignore = ["F722"]
 
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "pytest-timeout>=2.4.0",
     "ruff>=0.17.6",
+    "tiktoken>=0.14.0",
+    "ty>=1.0.0",
 ]

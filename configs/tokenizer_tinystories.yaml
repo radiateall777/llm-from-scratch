@@ -1,0 +1,19 @@
+# CS336 Assignment 1 — Byte-level BPE Tokenizer Configuration (TinyStories)
+
+dataset:
+  train_path: data/raw/TinyStoriesV2-GPT4-train.txt
+  valid_path: data/raw/TinyStoriesV2-GPT4-valid.txt
+  special_tokens:
+    - "<|endoftext|>"
+
+bpe:
+  vocab_size: 10000
+  # GPT-2 pre-tokenization pattern (requires the `regex` package)
+  pretokenize_pattern: "'(?:[sdmt]|ll|ve|re)| ?\\p{L}+| ?\\p{N}+| ?[^\\s\\p{L}\\p{N}]+|\\s+(?!\\S)|\\s+"
+
+output:
+  vocab_path: data/processed/tinystories_bpe_10k_vocab.json
+  merges_path: data/processed/tinystories_bpe_10k_merges.txt
+  train_tokens_path: data/processed/tinystories_train_uint16.bin
+  valid_tokens_path: data/processed/tinystories_valid_uint16.bin
+  token_dtype: uint16
